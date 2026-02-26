@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral Thailand - Hàng Thái Chính Hãng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'thai-red': '#ED1C24',
+                        'thai-blue': '#243589',
+                        'thai-white': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .animate-slide { animation: slideIn 0.3s ease-out; }
+
+        /* Custom scrollbar for a premium look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #243589; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ED1C24; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-thai-red text-white py-2 px-4 text-center text-xs md:text-sm font-bold tracking-widest uppercase">
+        🇹🇭 Viral Thailand - Hàng tiêu dùng Thái Lan chính ngạch số 1 Việt Nam 🇹🇭
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-thai-blue shadow-md">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="filterCategory('All')">
+                <div class="w-10 h-10 bg-thai-blue rounded-lg flex items-center justify-center text-white text-xl">
+                    <i class="fa-solid fa-elephant"></i>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-heading font-extrabold text-xl text-thai-blue tracking-tighter text-blue-900 uppercase">Viral</span>
+                    <span class="font-heading font-bold text-lg text-thai-red uppercase">Thailand</span>
+                </div>
+            </div>
+
+            <!-- Search (Desktop) -->
+            <div class="hidden md:flex flex-1 max-w-xl mx-12">
+                <div class="relative w-full">
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm Viral từ Thái Lan..." 
+                        class="w-full pl-12 pr-4 py-2.5 bg-gray-100 border-2 border-transparent focus:border-thai-blue focus:bg-white rounded-xl outline-none transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                </div>
+            </div>
+
+            <!-- Action Icons -->
+            <div class="flex items-center gap-2 md:gap-6">
+                <button onclick="toggleCart()" class="relative p-2 bg-thai-blue text-white rounded-xl shadow-lg hover:bg-thai-red transition-colors duration-300">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-thai-red text-white text-[10px] w-6 h-6 flex items-center justify-center rounded-full border-2 border-white font-bold">0</span>
+                </button>
+                <button class="md:hidden p-2 text-thai-blue" onclick="document.getElementById('mobileMenu').classList.remove('hidden')">
+                    <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden fixed inset-0 z-[100]">
+        <div class="absolute inset-0 bg-black/50" onclick="this.parentElement.classList.add('hidden')"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-4/5 max-w-sm bg-white p-6 animate-slide">
+            <div class="flex justify-between items-center mb-10">
+                <span class="font-heading font-bold text-xl text-thai-blue uppercase tracking-widest">Danh mục</span>
+                <button onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-2xl text-slate-400">&times;</button>
+            </div>
+            <div class="flex flex-col gap-6 text-lg font-semibold text-slate-700">
+                <a href="#" onclick="filterCategory('All')" class="flex items-center gap-4 hover:text-thai-red"><i class="fa-solid fa-house w-6 text-thai-blue"></i> Trang chủ</a>
+                <a href="#" onclick="filterCategory('Mỹ phẩm')" class="flex items-center gap-4 hover:text-thai-red"><i class="fa-solid fa-spa w-6 text-thai-blue"></i> Hóa mỹ phẩm</a>
+                <a href="#" onclick="filterCategory('Thực phẩm')" class="flex items-center gap-4 hover:text-thai-red"><i class="fa-solid fa-utensils w-6 text-thai-blue"></i> Thực phẩm & Snacks</a>
+                <a href="#" onclick="filterCategory('Gia dụng')" class="flex items-center gap-4 hover:text-thai-red"><i class="fa-solid fa-couch w-6 text-thai-blue"></i> Gia dụng Thái</a>
+                <a href="#" onclick="filterCategory('Sức khỏe')" class="flex items-center gap-4 hover:text-thai-red"><i class="fa-solid fa-pills w-6 text-thai-blue"></i> Sức khỏe</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative bg-thai-blue py-16 md:py-24 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 20 L100 20 L100 35 L0 35 L0 65 L100 65 L100 80 L0 80 Z" fill="white"/>
+            </svg>
+        </div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center relative z-10 gap-12">
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-sm font-bold mb-6 border border-white/30">
+                    <span class="text-thai-red animate-pulse">●</span> NHẬP KHẨU TRỰC TIẾP
+                </div>
+                <h2 class="text-5xl md:text-7xl font-heading font-extrabold leading-tight mb-8">
+                    Hàng Thái <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-thai-red via-white to-thai-red">Chính Gốc</span>
+                </h2>
+                <p class="text-blue-100 text-lg md:text-xl mb-10 max-w-xl opacity-90 leading-relaxed">
+                    Khám phá kho hàng "Viral" nhất từ Bangkok. Cam kết chính hãng 100%, bảo hành đổi trả uy tín cho mọi đơn hàng.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="#products" class="bg-thai-red hover:bg-red-700 text-white px-10 py-4 rounded-2xl font-bold text-lg transition shadow-xl">Mua sắm ngay</a>
+                    <a href="https://zalo.me" target="_blank" class="bg-white text-thai-blue px-10 py-4 rounded-2xl font-bold text-lg hover:bg-slate-100 transition shadow-xl">Liên hệ sỉ</a>
+                </div>
+            </div>
+            <div class="flex-1 hidden lg:block">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-thai-red rounded-[2rem] blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                    <img src="https://picsum.photos/id/1015/800/500" alt="Bangkok Vibe" class="relative rounded-[2rem] shadow-2xl border-4 border-white/20 object-cover h-[500px] w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Quick Filters -->
+    <div class="container mx-auto px-4 -mt-10 relative z-20">
+        <div class="bg-white rounded-3xl shadow-xl p-4 md:p-8 flex flex-wrap justify-center gap-4 md:gap-10 border border-slate-100">
+            <button onclick="filterCategory('Mỹ phẩm')" class="flex flex-col items-center gap-2 group">
+                <div class="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl group-hover:bg-thai-red group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <span class="font-bold text-sm text-slate-600 group-hover:text-thai-red">Mỹ phẩm</span>
+            </button>
+            <button onclick="filterCategory('Thực phẩm')" class="flex flex-col items-center gap-2 group">
+                <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-shrimp"></i>
+                </div>
+                <span class="font-bold text-sm text-slate-600 group-hover:text-thai-red">Snacks</span>
+            </button>
+            <button onclick="filterCategory('Gia dụng')" class="flex flex-col items-center gap-2 group">
+                <div class="w-16 h-16 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl group-hover:bg-thai-blue group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-soap"></i>
+                </div>
+                <span class="font-bold text-sm text-slate-600 group-hover:text-thai-red">Gia dụng</span>
+            </button>
+            <button onclick="filterCategory('Sức khỏe')" class="flex flex-col items-center gap-2 group">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-kit-medical"></i>
+                </div>
+                <span class="font-bold text-sm text-slate-600 group-hover:text-thai-red">Sức khỏe</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16">
+        <div class="flex items-center justify-between mb-12 border-l-8 border-thai-red pl-6">
+            <div>
+                <h3 class="text-3xl font-heading font-extrabold text-thai-blue mb-1 uppercase tracking-tight" id="categoryTitle">Tất cả sản phẩm</h3>
+                <p class="text-slate-500 font-medium">Sản phẩm chính hãng tuyển chọn từ Thailand</p>
+            </div>
+            <div class="hidden md:block">
+                <select onchange="sortProducts(this.value)" class="bg-white border-2 border-slate-100 rounded-xl px-4 py-2 text-sm font-bold text-slate-600 outline-none focus:border-thai-blue cursor-pointer">
+                    <option value="featured">Phổ biến nhất</option>
+                    <option value="low">Giá: Thấp đến Cao</option>
+                    <option value="high">Giá: Cao đến Thấp</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Product Cards -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-thai-blue text-white pt-20 pb-10">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 border-b border-white/10 pb-12">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-thai-blue text-xl font-bold">V</div>
+                    <span class="font-heading font-extrabold text-2xl tracking-tighter uppercase">Viral Thailand</span>
+                </div>
+                <p class="text-blue-100/70 leading-relaxed mb-6">
+                    Hệ thống cung cấp hàng Thái nội địa hàng đầu. Chúng tôi cam kết chất lượng trên từng sản phẩm bán ra.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-thai-red transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-thai-red transition-all"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6 uppercase tracking-widest text-thai-red">Chính sách</h4>
+                <ul class="space-y-4 text-blue-100/60 font-medium">
+                    <li><a href="#" class="hover:text-white transition">Giao hàng & Đổi trả</a></li>
+                    <li><a href="#" class="hover:text-white transition">Điều khoản dịch vụ</a></li>
+                    <li><a href="#" class="hover:text-white transition">Bảo mật thông tin</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6 uppercase tracking-widest text-thai-red">Liên hệ</h4>
+                <ul class="space-y-4 text-blue-100/60 font-medium">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-white"></i> Hotline: 1900 8888</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-white"></i> support@viral.th</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-white"></i> Quận 1, TP. Hồ Chí Minh</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6 uppercase tracking-widest text-thai-red">Thanh toán</h4>
+                <div class="flex flex-wrap gap-4 text-3xl opacity-50">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 mt-8 flex flex-col md:flex-row justify-between items-center text-sm text-blue-100/40">
+            <p>© 2024 Viral Thailand E-commerce. Powered by ViralTeam.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-thai-blue/40 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide">
+            <div class="p-6 bg-thai-blue text-white flex items-center justify-between">
+                <h2 class="text-xl font-heading font-bold uppercase tracking-tight">Giỏ hàng của bạn</h2>
+                <button onclick="toggleCart()" class="text-2xl opacity-60 hover:opacity-100">&times;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 relative">
+                <!-- Empty State: Permanent in DOM, toggle visibility -->
+                <div id="emptyCart" class="text-center py-20 hidden">
+                    <i class="fa-solid fa-basket-shopping text-6xl text-slate-200 mb-6"></i>
+                    <p class="text-slate-500 font-medium">Chưa có sản phẩm nào trong giỏ</p>
+                </div>
+                <!-- Cart Items Container -->
+                <div id="cartItems" class="space-y-6"></div>
+            </div>
+            <div id="cartFooter" class="p-6 border-t border-slate-100 hidden bg-slate-50">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-slate-500 font-bold uppercase text-xs tracking-widest">Tổng cộng</span>
+                    <span id="cartTotal" class="text-3xl font-heading font-extrabold text-thai-blue">0đ</span>
+                </div>
+                <button onclick="openCheckout()" class="w-full bg-thai-red text-white py-5 rounded-2xl font-heading font-bold text-lg hover:bg-red-700 transition shadow-xl shadow-red-200 uppercase tracking-widest">
+                    Đặt hàng ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Toast -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[200] bg-thai-blue text-white px-8 py-4 rounded-2xl font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+        Đã thêm vào giỏ hàng!
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-thai-blue/80 backdrop-blur-md" onclick="closeCheckout()"></div>
+        <div class="bg-white w-full max-w-lg rounded-[2.5rem] relative z-10 overflow-hidden shadow-2xl">
+            <div class="p-8 border-b border-slate-50 flex justify-between items-center bg-slate-50">
+                <h3 class="text-2xl font-heading font-bold text-thai-blue uppercase">Xác nhận mua hàng</h3>
+                <button onclick="closeCheckout()" class="text-2xl text-slate-400">&times;</button>
+            </div>
+            <form onsubmit="handleOrderSubmit(event)" class="p-8 space-y-5">
+                <input type="text" placeholder="Họ tên người nhận" required class="w-full bg-slate-100 border-2 border-transparent rounded-xl px-4 py-3 focus:border-thai-blue outline-none transition">
+                <input type="tel" placeholder="Số điện thoại" required class="w-full bg-slate-100 border-2 border-transparent rounded-xl px-4 py-3 focus:border-thai-blue outline-none transition">
+                <textarea placeholder="Địa chỉ giao hàng" required class="w-full bg-slate-100 border-2 border-transparent rounded-xl px-4 py-3 focus:border-thai-blue outline-none transition"></textarea>
+                <div class="bg-thai-red/10 p-4 rounded-2xl flex justify-between items-center">
+                    <span class="font-bold text-slate-700 uppercase text-xs">Phải thanh toán:</span>
+                    <span id="checkoutTotal" class="text-2xl font-heading font-bold text-thai-red">0đ</span>
+                </div>
+                <button type="submit" class="w-full bg-thai-blue text-white py-5 rounded-2xl font-bold text-lg hover:bg-opacity-95 transition">
+                    XÁC NHẬN ĐƠN HÀNG
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 101, name: "Nước xả vải Hygiene Expert Care Đậm Đặc", price: 185000, category: "Gia dụng", tag: "Viral #1", seed: "hygiene" },
+            { id: 102, name: "Sữa tắm bò Beauty Buffet Scentio White", price: 215000, category: "Mỹ phẩm", tag: "Trắng da", seed: "beauty" },
+            { id: 103, name: "Mực Bento Đủ Vị Siêu Cay (Gói lớn)", price: 45000, category: "Thực phẩm", tag: "Ăn vặt", seed: "snack" },
+            { id: 104, name: "Dầu hít Poy-Sian Mark II Thái Lan", price: 25000, category: "Sức khỏe", tag: "Quốc dân", seed: "poysian" },
+            { id: 105, name: "Trà sữa Thái Xanh ChaTraMue chuẩn vị", price: 85000, category: "Thực phẩm", tag: "Pha chế", seed: "tea" },
+            { id: 106, name: "Nước giặt D-nee Organic cho bé", price: 320000, category: "Mẹ và Bé", tag: "Chính hãng", seed: "dnee" },
+            { id: 107, name: "Dầu nóng Counterpain đỏ giảm đau", price: 165000, category: "Sức khỏe", tag: "Hiệu quả", seed: "health" },
+            { id: 108, name: "Phấn phủ Mistine BB Oil Control", price: 145000, category: "Mỹ phẩm", tag: "Kiềm dầu", seed: "makeup" },
+            { id: 109, name: "Áo thun Cotton Thái cao cấp", price: 195000, category: "Thời trang", tag: "Mát bền", seed: "fashion" },
+            { id: 110, name: "Bộ 5 hộp nhựa Super Lock kháng khuẩn", price: 275000, category: "Gia dụng", tag: "An toàn", seed: "kitchen" },
+            { id: 111, name: "Kem đánh răng thảo dược Kolbadent", price: 75000, category: "Mỹ phẩm", tag: "Thơm miệng", seed: "toothpaste" },
+            { id: 112, name: "Nồi cơm điện Sharp Thái 1.8L", price: 890000, category: "Gia dụng", tag: "Bền bỉ", seed: "cooker" }
+        ];
+
+        let cart = [];
+
+        function init() {
+            renderProducts(products);
+            updateCartUI();
+        }
+
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+            grid.innerHTML = items.map(product => `
+                <div class="product-card bg-white rounded-[2rem] border border-slate-100 overflow-hidden transition-all duration-500 flex flex-col group relative">
+                    <div class="relative overflow-hidden aspect-[4/5]">
+                        <img src="https://picsum.photos/seed/${product.seed}/400/500" alt="${product.name}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 bg-slate-100">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-thai-red text-white text-[10px] font-black px-4 py-1.5 rounded-full tracking-widest uppercase shadow-lg">
+                                ${product.tag}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <p class="text-[10px] font-bold text-slate-400 mb-2 tracking-[0.2em] uppercase">${product.category}</p>
+                        <h4 class="font-heading font-bold text-slate-800 mb-4 line-clamp-2 leading-snug group-hover:text-thai-blue transition-colors">
+                            ${product.name}
+                        </h4>
+                        <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                            <span class="text-2xl font-heading font-extrabold text-thai-red">
+                                ${product.price.toLocaleString()}đ
+                            </span>
+                            <button onclick="addToCart(${product.id})" class="w-12 h-12 bg-thai-blue text-white rounded-2xl flex items-center justify-center hover:bg-thai-red transition shadow-lg">
+                                <i class="fa-solid fa-plus text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1, img: `https://picsum.photos/seed/${product.seed}/100/100` });
+            }
+            
+            updateCartUI();
+            showToast(`Đã thêm: ${product.name}`);
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartFooter = document.getElementById('cartFooter');
+            const emptyCart = document.getElementById('emptyCart');
+            const checkoutTotal = document.getElementById('checkoutTotal');
+
+            if (!cartItems || !cartCount || !cartTotal || !cartFooter || !emptyCart) return;
+
+            const totalQty = cart.reduce((acc, item) => acc + item.quantity, 0);
+            const totalMoney = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+
+            cartCount.textContent = totalQty;
+            cartTotal.textContent = totalMoney.toLocaleString() + 'đ';
+            if (checkoutTotal) checkoutTotal.textContent = totalMoney.toLocaleString() + 'đ';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '';
+                emptyCart.classList.remove('hidden');
+                cartFooter.classList.add('hidden');
+            } else {
+                emptyCart.classList.add('hidden');
+                cartFooter.classList.remove('hidden');
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-3xl border border-slate-100">
+                        <img src="${item.img}" class="w-16 h-16 object-cover rounded-xl border-2 border-white shadow-sm">
+                        <div class="flex-1">
+                            <h5 class="font-bold text-slate-800 text-sm line-clamp-1">${item.name}</h5>
+                            <p class="text-thai-red font-black text-sm">${item.price.toLocaleString()}đ</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center bg-white border border-slate-200 rounded-lg">
+                                    <button onclick="changeQty(${item.id}, -1)" class="px-2 text-slate-400 hover:text-thai-red">-</button>
+                                    <span class="px-2 text-xs font-bold">${item.quantity}</span>
+                                    <button onclick="changeQty(${item.id}, 1)" class="px-2 text-slate-400 hover:text-thai-red">+</button>
+                                </div>
+                                <button onclick="removeFromCart(${item.id})" class="text-slate-300 hover:text-thai-red transition">
+                                    <i class="fa-solid fa-trash-can text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity <= 0) removeFromCart(id);
+            else updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            if (sidebar) sidebar.classList.toggle('hidden');
+        }
+
+        function filterCategory(cat) {
+            const title = document.getElementById('categoryTitle');
+            if (title) title.textContent = cat === 'All' ? 'Tất cả sản phẩm' : cat;
+            
+            const filtered = cat === 'All' ? products : products.filter(p => p.category === cat);
+            renderProducts(filtered);
+            
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = products.filter(p => p.name.toLowerCase().includes(term));
+                renderProducts(filtered);
+            });
+        }
+
+        function sortProducts(val) {
+            let sorted = [...products];
+            if (val === 'low') sorted.sort((a,b) => a.price - b.price);
+            if (val === 'high') sorted.sort((a,b) => b.price - a.price);
+            renderProducts(sorted);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => { if (toast) toast.style.opacity = '0'; }, 2500);
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) return;
+            toggleCart();
+            const modal = document.getElementById('checkoutModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkoutModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            if (!btn) return;
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Đang xử lý...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                showToast("🇹🇭 KHOP KHUN KHAP! Đặt hàng thành công.");
+                cart = [];
+                updateCartUI();
+                closeCheckout();
+                btn.innerHTML = 'XÁC NHẬN ĐƠN HÀNG';
+                btn.disabled = false;
+            }, 1800);
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
